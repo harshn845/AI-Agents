@@ -26,3 +26,5 @@ print("An AI AGENT is a system that leverages AI models to interact with the env
 #Reason and plan: Analyze information, make decisions, and devise strategies to solve problems.
 
 #Interact with its environment: Gather information, take actions, and observe the results of those actions.
+
+
