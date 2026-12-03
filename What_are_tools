@@ -1,0 +1,287 @@
+1. What is a Tool?
+
+A Tool is a function provided to an LLM that helps it perform specific tasks beyond its native capabilities.
+
+Common AI Tools
+Tool	PurposeWeb Search	Get current information from the internet
+Image Generation	Create images from text prompts
+Retrieval	Fetch information from external sources
+API Interface	Connect to services like GitHub, YouTube, Spotify
+Why Tools Matter
+
+LLMs have limitations:
+
+Knowledge is limited to training data.
+Cannot access real-time information by default.
+May hallucinate when asked for current facts.
+Are weak at precise calculations.
+
+Example:
+
+Asking today's weather directly → possible hallucination.
+Using a weather tool → accurate real-time data.
+2. Characteristics of a Good Tool
+
+A Tool should contain:
+
+1. Description
+
+Explains what the tool does.
+
+2. Callable Function
+
+Actual code that performs the action.
+
+3. Input Arguments
+
+Parameters and their types.
+
+4. Output Type (Optional but Recommended)
+
+Expected return value and datatype.
+
+3. How Tools Work
+Important Concept
+
+LLMs cannot directly execute tools.
+
+Instead:
+
+Step 1
+
+User asks a question.
+
+Step 2
+
+LLM decides a tool is needed.
+
+Example:
+
+User: What's the weather in Paris?
+
+LLM:
+weather_tool("Paris")
+
+Step 3
+
+Agent detects the tool call.
+
+Step 4
+
+Agent executes the tool.
+
+Step 5
+
+Tool returns data.
+
+Step 6
+
+Agent sends tool output back to the LLM.
+
+Step 7
+
+LLM generates the final answer.
+
+Flow
+User
+ ↓
+LLM
+ ↓
+Tool Call Generated
+ ↓
+Agent Executes Tool
+ ↓
+Tool Returns Result
+ ↓
+LLM Gets Result
+ ↓
+Final Response
+
+4. Giving Tools to an LLM
+
+Tools are usually described inside the System Prompt.
+
+The model must know:
+
+Tool name
+What it does
+Input arguments
+Output type
+
+Example:
+
+Tool Name: calculator
+Description: Multiply two integers
+Arguments:
+  a: int
+  b: int
+Output:
+  int
+
+
+The description must be:
+
+Precise
+Consistent
+Unambiguous
+5. Calculator Tool Example
+Python Function
+def calculator(a: int, b: int) -> int:
+    """Multiply two integers."""
+    return a * b
+
+Tool Description
+Tool Name: calculator
+Description: Multiply two integers
+Arguments:
+  a: int
+  b: int
+Output:
+  int
+
+6. Auto-Formatting Tool Descriptions
+
+Instead of manually writing tool definitions, Python metadata can generate them automatically.
+
+Requirements:
+
+Function Name
+calculator
+
+Docstring
+"""Multiply two integers."""
+
+Type Hints
+a: int
+b: int
+-> int
+
+Decorator
+@tool
+
+
+Example:
+
+@tool
+def calculator(a: int, b: int) -> int:
+    """Multiply two integers."""
+    return a * b
+
+
+Benefits:
+
+Less manual work
+Fewer mistakes
+Consistent format
+7. Tool Class Structure
+
+A generic Tool object usually contains:
+
+Tool
+ ├── name
+ ├── description
+ ├── function
+ ├── arguments
+ ├── outputs
+ ├── __call__()
+ └── to_string()
+
+Key Attributes
+Attribute	Purposename	Tool name
+description	Tool purpose
+func	Function to execute
+arguments	Inputs + types
+outputs	Return type
+Methods
+__call__()
+
+Executes the underlying function.
+
+to_string()
+
+Converts tool metadata into textual format for the LLM.
+
+8. Tool Decorator (@tool)
+
+Purpose:
+
+Automatically converts a Python function into a Tool object.
+Extracts:
+Function name
+Docstring
+Input types
+Output types
+
+Example:
+
+@tool
+def calculator(a: int, b: int) -> int:
+    """Multiply two integers."""
+    return a * b
+
+
+Generated description:
+
+Tool Name: calculator
+Description: Multiply two integers
+Arguments: a:int, b:int
+Outputs: int
+
+9. Model Context Protocol (MCP)
+What is MCP?
+
+Model Context Protocol (MCP) is an open standard for connecting tools with LLMs.
+
+MCP Benefits
+1. Standardized Tool Access
+
+Works across frameworks.
+
+2. Reusable Integrations
+
+No need to rebuild tool interfaces repeatedly.
+
+3. Provider Flexibility
+
+Can switch between different LLM vendors.
+
+4. Better Security
+
+Keeps data within your infrastructure.
+
+10. Key Exam/Interview Points
+Definition
+
+A Tool is a function provided to an LLM that enables it to perform specialized tasks such as calculations, data retrieval, API interactions, and real-time information access.
+
+Why Do We Need Tools?
+Access real-time data
+Improve accuracy
+Perform calculations
+Interact with external systems
+Reduce hallucinations
+Tool Components
+Description
+Callable Function
+Arguments
+Outputs
+Tool Execution Flow
+User Query
+    ↓
+LLM decides tool needed
+    ↓
+Tool Call Generated
+    ↓
+Agent Executes Tool
+    ↓
+Result Returned
+    ↓
+LLM Creates Final Answer
+
+MCP
+
+MCP is an open protocol that standardizes how applications provide tools to LLMs.
+
+One-Line Revision
+
+Tools are external functions that extend an LLM's capabilities by providing real-time data, calculations, API access, and other specialized actions, while agents handle the actual execution of those tools. 🚀

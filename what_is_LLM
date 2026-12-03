@@ -1,0 +1,269 @@
+public static void main(String args[]){
+    System.out.println("What is a Large Language Model?\r\n" + //
+                "An LLM is a type of AI model that excels at understanding and generating human language. They are trained on vast amounts of text data, allowing them to learn patterns, structure, and even nuance in language. These models typically consist of many millions of parameters.\r\n" + //
+                "Most LLMs nowadays are built on the Transformer architecture—a deep learning architecture based on the “Attention” algorithm, that has gained significant interest since the release of BERT from Google in 2018.")
+                # What are Large Language Models (LLMs)?
+
+## Definition
+- LLM (Large Language Model) is an AI model that understands and generates human language.
+- It is trained on massive amounts of text data.
+- LLMs learn language patterns, structure, meaning, and context.
+- Most modern LLMs are built using the Transformer architecture.
+
+--------------------------------------------------
+
+# Transformer Architecture
+
+There are 3 main types of Transformers:
+
+## 1. Encoder Models
+Purpose:
+- Convert input text into dense representations (embeddings).
+
+Example:
+- BERT (Google)
+
+Use Cases:
+- Text Classification
+- Semantic Search
+- Named Entity Recognition (NER)
+
+--------------------------------------------------
+
+## 2. Decoder Models
+Purpose:
+- Generate new tokens one at a time.
+
+Example:
+- Llama (Meta)
+
+Use Cases:
+- Chatbots
+- Text Generation
+- Code Generation
+
+Note:
+- Most modern LLMs are decoder-based models.
+
+--------------------------------------------------
+
+## 3. Seq2Seq (Encoder-Decoder)
+Purpose:
+- Encoder processes input.
+- Decoder generates output.
+
+Examples:
+- T5
+- BART
+
+Use Cases:
+- Translation
+- Summarization
+- Paraphrasing
+
+--------------------------------------------------
+
+# Popular LLMs
+
+- GPT-4 → OpenAI
+- DeepSeek-R1 → DeepSeek
+- Llama 3 → Meta
+- SmolLM2 → Hugging Face
+- Gemma → Google
+- Mistral → Mistral AI
+
+--------------------------------------------------
+
+# Core Principle of LLMs
+
+LLMs perform:
+
+"Next Token Prediction"
+
+Definition:
+- Given previous tokens, predict the most likely next token.
+
+Example:
+Input: "The capital of France is"
+Output: "Paris"
+
+--------------------------------------------------
+
+# What is a Token?
+
+A token is the basic unit of information processed by an LLM.
+
+Examples:
+interest + ing = interesting
+interest + ed = interested
+
+Notes:
+- Tokens are not always complete words.
+- LLMs use tokens because they are more efficient than words.
+
+--------------------------------------------------
+
+# Special Tokens
+
+Special tokens help models understand structure.
+
+Common Uses:
+- Start of message
+- End of message
+- End of sequence
+- End of conversation
+
+Important:
+EOS = End Of Sequence Token
+
+Generation stops when EOS is produced.
+
+Examples:
+GPT-4      → <|endoftext|>
+Llama 3    → <|eot_id|>
+SmolLM2    → <|im_end|>
+Gemma      → <end_of_turn>
+
+--------------------------------------------------
+
+# Autoregressive Generation
+
+Definition:
+- Output of one step becomes input for the next step.
+
+Process:
+1. Input is tokenized.
+2. Model calculates token probabilities.
+3. Next token is selected.
+4. Repeat until EOS token appears.
+
+--------------------------------------------------
+
+# Decoding Strategies
+
+## Greedy Decoding
+- Selects highest probability token every time.
+
+## Beam Search
+- Explores multiple sequences.
+- Often produces better overall results.
+
+--------------------------------------------------
+
+# Attention Mechanism
+
+Key Idea:
+- Not every word is equally important.
+
+Example:
+"The capital of France is ___"
+
+Important words:
+- capital
+- France
+
+Benefits:
+- Helps model focus on relevant information.
+- Enables better next-token prediction.
+
+--------------------------------------------------
+
+# Context Length
+
+Definition:
+- Maximum number of tokens an LLM can process.
+
+Importance:
+- Larger context length allows handling longer documents and conversations.
+
+--------------------------------------------------
+
+# Prompting
+
+Prompt:
+- The input given to an LLM.
+
+Important Fact:
+- Prompt wording strongly influences output quality.
+
+Good prompting:
+- Produces more accurate and useful responses.
+
+--------------------------------------------------
+
+# How LLMs are Trained
+
+## Pretraining
+- Trained on huge text datasets.
+- Learns language patterns through next-token prediction.
+
+Result:
+- Learns grammar, facts, reasoning patterns, and context.
+
+## Fine-Tuning
+- Additional training for specific tasks.
+
+Examples:
+- Chatbots
+- Tool use
+- Classification
+- Code generation
+
+--------------------------------------------------
+
+# How to Use LLMs
+
+1. Run Locally
+   - Requires powerful hardware.
+
+2. Use Cloud/API
+   - Easier and commonly used.
+   - Example: Hugging Face Inference API
+
+--------------------------------------------------
+
+# LLMs in AI Agents
+
+LLMs act as the brain of AI Agents.
+
+Responsibilities:
+- Understand user instructions
+- Maintain conversation context
+- Create plans
+- Make decisions
+- Choose tools
+- Generate responses
+
+Formula:
+
+LLM + Tools + Memory + Planning = AI Agent
+
+--------------------------------------------------
+
+# Interview / Exam One-Liners
+
+✅ LLM = Large Language Model
+
+✅ Most modern LLMs are Decoder-based Transformers.
+
+✅ LLMs work using Next Token Prediction.
+
+✅ Token is the basic unit processed by an LLM.
+
+✅ EOS token signals the end of generation.
+
+✅ Attention helps the model focus on important words.
+
+✅ Context Length = Maximum tokens the model can process.
+
+✅ Prompt = Input given to the model.
+
+✅ Pretraining teaches language patterns.
+
+✅ Fine-tuning adapts a model to specific tasks.
+
+✅ LLM is the core reasoning component of an AI Agent.
+;
+
+            
+}
