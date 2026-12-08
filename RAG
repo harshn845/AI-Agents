@@ -1,0 +1,331 @@
+1. What is RAG?
+
+Retrieval-Augmented Generation (RAG) combines:
+
+Retrieval → Search for relevant information.
+Generation → LLM uses retrieved information to answer.
+Flow
+User Query
+    ↓
+Retriever/Search Engine
+    ↓
+Relevant Documents
+    ↓
+LLM
+    ↓
+Final Response
+
+
+Example:
+
+User asks a question.
+Search engine retrieves relevant documents.
+LLM generates an answer using those documents.
+2. What is Agentic RAG?
+
+Agentic RAG extends traditional RAG by introducing autonomous agents that can control retrieval and reasoning processes.
+
+Traditional RAG
+Single retrieval step.
+Relies heavily on semantic similarity.
+May miss relevant information.
+Limited reasoning during retrieval.
+Agentic RAG
+
+Agents can:
+
+Formulate better search queries.
+Critique retrieval results.
+Perform multiple retrieval rounds.
+Dynamically select tools.
+Validate information before answering.
+3. Basic Agentic Retrieval Example
+
+Using:
+
+CodeAgent
+DuckDuckGoSearchTool
+InferenceClientModel
+
+Purpose:
+
+Search the web.
+Retrieve information.
+Generate a synthesized response.
+
+Example query:
+
+Search for luxury superhero-themed party ideas.
+
+Agent retrieves information and produces a complete answer.
+
+4. Agent Workflow
+
+The agent follows four major steps:
+
+1. Analyze Request
+
+Extract key requirements from user query.
+
+Example:
+
+Luxury party
+Superhero theme
+Decorations
+Entertainment
+Catering
+2. Perform Retrieval
+
+Search web or knowledge sources for relevant information.
+
+3. Synthesize Information
+
+Combine results into a coherent response.
+
+4. Store Knowledge
+
+Save information for future use and efficiency.
+
+5. Custom Knowledge Base Tool
+
+Instead of only web search, agents can query a custom knowledge base.
+
+Purpose
+
+Provide specialized information not available on the web.
+
+Example:
+
+Party planning database.
+Internal company documents.
+Product manuals.
+Research documents.
+6. BM25 Retrieval
+
+The course uses BM25 lexical search.
+
+BM25 Characteristics
+Keyword-based retrieval.
+Matches exact and relevant words.
+Lightweight and effective.
+Does not require embeddings.
+
+Used through:
+
+BM25Retriever
+
+
+Top matching documents are returned for the query.
+
+7. Vector Database vs BM25
+Vector Database
+
+Stores:
+
+Text
+ → Embeddings
+ → High-dimensional vectors
+
+
+Advantages:
+
+Semantic search.
+Finds meaning-based similarities.
+BM25
+
+Stores:
+
+Text documents.
+
+Advantages:
+
+Simple.
+Fast.
+Keyword focused.
+
+The lesson specifically chooses BM25 instead of embedding-based search.
+
+8. Document Chunking
+
+Documents are split into smaller pieces before retrieval.
+
+Tool:
+
+RecursiveCharacterTextSplitter
+
+
+Benefits:
+
+More accurate retrieval.
+Smaller search units.
+Better matching.
+Improved efficiency.
+9. Custom Retrieval Tool Structure
+
+The custom tool:
+
+class PartyPlanningRetrieverTool(Tool)
+
+
+Contains:
+
+name
+
+Tool identifier.
+
+description
+
+Explains the tool's purpose.
+
+inputs
+
+Defines expected query parameters.
+
+forward()
+
+Core retrieval function.
+
+Inside forward():
+
+Receive query.
+Use BM25 retriever.
+Return top matching documents.
+10. Enhanced Retrieval Capabilities
+
+Agentic RAG systems support advanced retrieval strategies.
+
+A. Query Reformulation
+
+Convert user query into a better search query.
+
+Example:
+
+Original:
+"Party ideas"
+
+Reformulated:
+"Luxury superhero party decoration ideas"
+
+
+Improves search quality.
+
+B. Query Decomposition
+
+Break a complex query into smaller queries.
+
+Example:
+
+Restaurant recommendations
++
+Travel advice
++
+Budget planning
+
+
+becomes separate searches.
+
+C. Query Expansion
+
+Generate multiple variations of the same query.
+
+Example:
+
+AI Agents
+Agentic Systems
+Autonomous Agents
+
+
+Search multiple phrasings for broader coverage.
+
+D. Reranking
+
+Use Cross-Encoders to improve document ranking.
+
+Purpose:
+
+Better relevance scoring.
+More accurate document ordering.
+E. Multi-Step Retrieval
+
+Perform several searches.
+
+Search 1
+   ↓
+Results
+   ↓
+Generate Better Query
+   ↓
+Search 2
+
+
+This iterative process improves answer quality.
+
+F. Source Integration
+
+Combine information from:
+
+Web Search
+Documentation
+Knowledge Bases
+Internal Data Sources
+
+into one response.
+
+G. Result Validation
+
+Before responding:
+
+Check relevance.
+Check quality.
+Check accuracy.
+
+Only validated information is used.
+
+11. Key Design Principles for Agentic RAG
+
+A good Agentic RAG system should have:
+
+Tool Selection
+
+Choose the right tool based on query type.
+
+Memory System
+
+Maintain conversation history.
+
+Fallback Mechanisms
+
+Work even when primary retrieval fails.
+
+Validation Layer
+
+Ensure retrieved information is correct and relevant.
+
+Quick Interview Revision
+What is Agentic RAG?
+
+Agentic RAG combines retrieval, generation, and autonomous agents that can plan, reformulate queries, perform multi-step retrieval, validate information, and dynamically choose tools.
+
+Why is Agentic RAG better than Traditional RAG?
+
+Because it supports:
+
+Query reformulation
+Multi-step retrieval
+Tool use
+Validation
+Better reasoning during search
+BM25 vs Vector Search
+BM25	Vector Search
+Lexical matching	Semantic matching
+No embeddings	Requires embeddings
+Faster & simpler	More contextual
+Keyword based	Meaning based
+Advanced Retrieval Techniques
+Query Reformulation
+Query Decomposition
+Query Expansion
+Reranking
+Multi-Step Retrieval
+Source Integration
+Result Validation
