@@ -118,3 +118,188 @@ Q: Biggest advantage?
 Structured, production-ready orchestration of LLM applications.
 
 
+Building Blocks of LangGraph
+Overview
+
+A LangGraph application starts from an ENTRY POINT (START) and moves through different nodes based on execution logic until it reaches END.
+
+1. State
+What is State?
+The central concept of LangGraph.
+Holds all information flowing through the application.
+Shared between nodes.
+Used for decision-making and workflow progression.
+Example
+from typing_extensions import TypedDict
+
+class State(TypedDict):
+    graph_state: str
+
+Key Point
+
+✅ State is user-defined.
+
+You should carefully choose state variables because they contain the information needed for:
+
+Decisions
+Branching
+Tracking workflow progress
+Interview Note
+
+State = Shared memory of the graph.
+
+2. Nodes
+What are Nodes?
+Nodes are Python functions.
+They perform a specific task in the workflow.
+Node Workflow
+
+Each node:
+
+Receives the current state.
+Performs some operation.
+Returns updates to the state.
+Example
+def node_1(state):
+    return {
+        "graph_state": state["graph_state"] + " I am"
+    }
+
+What Can Nodes Do?
+
+A node may contain:
+
+LLM calls
+Tool calls
+Conditional logic
+Human intervention/user input
+Built-in Special Nodes
+
+LangGraph already provides:
+
+START
+END
+Interview Note
+
+Node = A processing step/function in the workflow.
+
+3. Edges
+What are Edges?
+Connections between nodes.
+Define possible paths through the graph.
+Example
+def decide_mood(state):
+    if random.random() < 0.5:
+        return "node_2"
+    return "node_3"
+
+
+The function decides which node executes next.
+
+Types of Edges
+Direct Edge
+
+Always moves from one node to another.
+
+A → B
+
+Conditional Edge
+
+Chooses next node based on state or logic.
+
+A
+├──> B
+└──> C
+
+Interview Note
+
+Edge = Transition rule between nodes.
+
+4. StateGraph
+What is StateGraph?
+
+The StateGraph is the container that stores the complete workflow.
+
+Responsibilities
+Holds nodes
+Holds edges
+Defines execution flow
+Compiles the graph for execution
+Building a Graph
+builder = StateGraph(State)
+
+Add Nodes
+builder.add_node("node_1", node_1)
+builder.add_node("node_2", node_2)
+builder.add_node("node_3", node_3)
+
+Add Edges
+builder.add_edge(START, "node_1")
+builder.add_conditional_edges(
+    "node_1",
+    decide_mood
+)
+builder.add_edge("node_2", END)
+builder.add_edge("node_3", END)
+
+Compile Graph
+graph = builder.compile()
+
+Graph Flow (Visual Understanding)
+          START
+             |
+             v
+          Node 1
+             |
+     ----------------
+     |              |
+     v              v
+   Node 2        Node 3
+     |              |
+     v              v
+            END
+
+
+Based on decide_mood(), execution goes to either Node 2 or Node 3.
+
+Running the Graph
+Invoke
+graph.invoke({
+    "graph_state": "Hi, this is Lance."
+})
+
+Possible Output
+---Node 1---
+---Node 3---
+
+{
+ 'graph_state':
+ 'Hi, this is Lance. I am sad!'
+}
+
+
+Execution path:
+
+START
+  ↓
+Node 1
+  ↓
+Node 3
+  ↓
+END
+
+Quick Revision Sheet
+Component	Purpose
+State	Stores shared data
+Node	Performs work (Python function)
+Edge	Connects nodes
+Direct Edge	Fixed transition
+Conditional Edge	Decision-based transition
+START	Entry point
+END	Exit point
+StateGraph	Complete workflow container
+
+
+30-Second Interview Answer
+
+LangGraph consists of four main building blocks: State, Nodes, Edges, and StateGraph. State stores shared information, Nodes are Python functions that process the state, Edges define transitions between nodes, and StateGraph organizes the entire workflow. Execution starts at START, moves through nodes according to edge logic, and ends at END.
