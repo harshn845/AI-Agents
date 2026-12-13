@@ -1,0 +1,120 @@
+What is LangGraph?
+LangGraph is a framework developed by LangChain for managing the control flow of LLM applications.
+It helps build AI systems where the execution path is organized as a graph of steps and decisions.
+Best suited for applications requiring structured workflows and predictable behavior.
+
+
+LangGraph vs LangChain
+LangChain
+Provides interfaces for:
+LLM calls
+Retrieval
+Tool usage
+Focuses on individual AI components.
+LangGraph
+Focuses on orchestrating workflows between those components.
+Can use LangChain components, but does not require them.
+Both packages can be used independently, though they are commonly used together.
+When Should You Use LangGraph?
+Control vs Freedom
+More Freedom
+Code Agents (e.g., in smolagents)
+Can:
+Call multiple tools
+Create new tools
+Solve unexpected problems
+Less predictable and harder to control.
+More Control
+LangGraph
+Ensures:
+Predictable execution
+Guardrails
+Structured workflows
+Better production reliability
+
+Rule of thumb:
+If your AI application follows a series of defined steps with decision points, use LangGraph.
+
+Ideal Use Cases
+
+LangGraph excels in:
+
+Multi-step reasoning
+State persistence across steps
+Combining deterministic logic with AI
+Human-in-the-loop workflows
+Complex agent architectures
+Workflow orchestration with branching decisions
+Example Scenario
+
+Document Question Answering System:
+
+User uploads a document.
+System identifies document type.
+If document contains:
+Text → process directly
+Tables/Excel → convert and analyze
+Charts → convert into text representation
+LLM answers user question.
+
+The workflow branches depending on document type.
+
+This branching logic is exactly where LangGraph is useful.
+
+Core Components of LangGraph
+1. Nodes
+Individual processing steps.
+Examples:
+LLM call
+Tool execution
+Decision-making step
+2. Edges
+Define transitions between nodes.
+Determine possible paths through the workflow.
+3. State
+User-defined data shared between nodes.
+Updated as execution progresses.
+Used to decide the next node.
+Why Not Just Use Python?
+
+You can build similar workflows using:
+
+if condition:
+    ...
+else:
+    ...
+
+
+However, LangGraph provides built-in features:
+
+State management
+Workflow visualization
+Execution tracing/logging
+Human-in-the-loop support
+Graph abstractions
+Easier maintenance for complex systems
+
+These features make large AI workflows easier to build and manage.
+
+Interview / Revision Notes
+
+Q: What is LangGraph?
+A framework for building controlled, stateful AI workflows using graph-based execution.
+
+Q: Difference between LangChain and LangGraph?
+LangChain = AI components.
+LangGraph = Workflow orchestration.
+
+Q: When should you use LangGraph?
+When applications require multi-step processing, branching, state management, and predictable execution.
+
+Q: Main building blocks?
+
+Nodes
+Edges
+State
+
+Q: Biggest advantage?
+Structured, production-ready orchestration of LLM applications.
+
+
